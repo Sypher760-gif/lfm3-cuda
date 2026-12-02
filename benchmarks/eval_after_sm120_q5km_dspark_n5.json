@@ -1,0 +1,136 @@
+{
+  "hello": {
+    "ttft_ms_med": 28.67510006763041,
+    "wall_ms_med": 173.1292000040412,
+    "srv_tps_med": 632.3599673983305,
+    "client_tps_med": 638.6520652514188,
+    "has_reasoning": true,
+    "sample_reply": "Hello! How can I help you today? Whether you have a question, need a hand with something, or just want to chat, I'm here"
+  },
+  "math": [
+    {
+      "name": "train",
+      "ok": true,
+      "ttft_ms": 45.34890002105385,
+      "wall_ms": 828.9363000076264,
+      "srv_tps": 806.8727171055739,
+      "client_tps": 807.8230967098846,
+      "comp_tokens": 633,
+      "draft_acc": 476,
+      "draft_n": 780
+    },
+    {
+      "name": "modulo",
+      "ok": true,
+      "ttft_ms": 37.59089997038245,
+      "wall_ms": 924.9266000697389,
+      "srv_tps": 809.4336219336219,
+      "client_tps": 810.290851500162,
+      "comp_tokens": 719,
+      "draft_acc": 542,
+      "draft_n": 880
+    },
+    {
+      "name": "bottles",
+      "ok": true,
+      "ttft_ms": 35.13380000367761,
+      "wall_ms": 574.4941000593826,
+      "srv_tps": 862.6222975805764,
+      "client_tps": 863.9864668420564,
+      "comp_tokens": 466,
+      "draft_acc": 356,
+      "draft_n": 545
+    }
+  ],
+  "tool_loop": {
+    "turns": [
+      {
+        "turn": 1,
+        "calls": [
+          "read_file"
+        ],
+        "ttft_ms": 58.690099976956844,
+        "wall_ms": 174.49959996156394,
+        "srv_tps": 553.4225727231849,
+        "comp_tokens": 65,
+        "draft_acc": 41,
+        "draft_n": 115
+      },
+      {
+        "turn": 2,
+        "calls": [
+          "write_patch"
+        ],
+        "ttft_ms": 40.45500000938773,
+        "wall_ms": 289.56689999904484,
+        "srv_tps": 566.5517490778467,
+        "comp_tokens": 142,
+        "draft_acc": 90,
+        "draft_n": 255
+      },
+      {
+        "turn": 3,
+        "calls": [
+          "run_tests"
+        ],
+        "ttft_ms": 46.499600051902235,
+        "wall_ms": 107.34170000068843,
+        "srv_tps": 461.49789029535873,
+        "comp_tokens": 29,
+        "draft_acc": 16,
+        "draft_n": 60
+      },
+      {
+        "turn": 4,
+        "calls": [],
+        "ttft_ms": 48.59829996712506,
+        "wall_ms": 226.4903000323102,
+        "srv_tps": 455.9347506712372,
+        "comp_tokens": 82,
+        "draft_acc": 44,
+        "draft_n": 185
+      }
+    ],
+    "all_passed": true,
+    "total_wall_ms": 797.8984999936074,
+    "med_tps": 507.4602315092718
+  },
+  "json_extract": {
+    "ok": true,
+    "ttft_ms": 42.580700013786554,
+    "wall_ms": 1494.666500017047,
+    "srv_tps": 741.1611708693351,
+    "comp_tokens": 1077
+  },
+  "coding": {
+    "ok": false,
+    "ttft_ms": 23.943900014273822,
+    "wall_ms": 3263.6978999944404,
+    "srv_tps": 632.0361103503554,
+    "comp_tokens": 2048
+  },
+  "long_ctx": [
+    {
+      "ctx_k": 8,
+      "prompt_tokens": 8633,
+      "cold_ttft_ms": 516.1117999814451,
+      "cold_pp": 17107.753282140202,
+      "cold_tps": 501.1526510975243,
+      "cold_ok": true,
+      "warm_ttft_ms": 57.98530008178204,
+      "warm_tps": 605.2602619126225,
+      "warm_ok": true
+    },
+    {
+      "ctx_k": 16,
+      "prompt_tokens": 17213,
+      "cold_ttft_ms": 1041.590299922973,
+      "cold_pp": 17136.79268293897,
+      "cold_tps": 397.32994278448825,
+      "cold_ok": true,
+      "warm_ttft_ms": 55.48019998241216,
+      "warm_tps": 589.9417371590162,
+      "warm_ok": true
+    }
+  ]
+}

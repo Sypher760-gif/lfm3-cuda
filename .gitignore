@@ -1,0 +1,22 @@
+# Build artifacts & compiled binaries
+build/
+runtime/
+*.dll
+*.so
+*.lib
+*.exp
+*.obj
+*.pdb
+
+# Packed weights, GGUFs & tokenizer assets
+models/
+*.nvf4
+*.gguf
+tokenizer.json
+tokenizer_config.json
+chat_template.jinja
+
+# Python & logs
+__pycache__/
+*.pyc
+*.log

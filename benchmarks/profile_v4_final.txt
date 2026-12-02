@@ -1,0 +1,109 @@
+
+=== LFM3-1.7B + DSpark v4.2 Microsecond Breakdown (KV=FP16, PDL=1, SplitK3=1) ===
+
+--- pos = 128 ---
+  Full Round:   LinK6= 2461.0 us | LinK7= 2472.9 us | DeepTree16= 2662.7 us
+  DSpark:       inject=  31.9 us | body4L+out= 292.6 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=1805.9 us | lm_head= 241.6 us | samp(t=0)=  9.6 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull=  38.6 us | 8xSWA=  43.1 us | 15xCombine=  75.3 us
+  Fine @128:    24xFFN_GU=698.0 | 24xFFN_DN(sk3)=366.6 | 24xAttn/ConvGEMM(sk3)=357.1
+  Ops  @128:    48xFusedNorm(0smem)= 90.1 | 24xSwiGLU= 47.3 | 13xConv+Q= 32.9 | 11xQKRope= 12.4
+
+--- pos = 8192 ---
+  Full Round:   LinK6= 2910.0 us | LinK7= 2927.8 us | DeepTree16= 3214.0 us
+  DSpark:       inject=  32.9 us | body4L+out= 369.3 us (out= 15.6) | markov6=  45.4 us
+  Target:       body24L=2174.2 us | lm_head= 241.6 us | samp(t=0)=  8.2 us | samp(t=0.1,k=50)= 22.4 us
+  GQA subset:   7xFull= 346.5 us | 8xSWA=  73.9 us | 15xCombine= 149.9 us
+
+--- pos = 16384 ---
+  Full Round:   LinK6= 3188.9 us | LinK7= 3208.9 us | DeepTree16= 3607.1 us
+  DSpark:       inject=  32.3 us | body4L+out= 409.5 us (out= 17.7) | markov6=  45.3 us
+  Target:       body24L=2405.7 us | lm_head= 241.7 us | samp(t=0)=  8.2 us | samp(t=0.1,k=50)= 22.4 us
+  GQA subset:   7xFull= 614.6 us | 8xSWA=  73.9 us | 15xCombine= 168.1 us
+
+--- pos = 65500 ---
+  Full Round:   LinK6= 4884.9 us | LinK7= 4909.0 us | DeepTree16= 5977.7 us
+  DSpark:       inject=  31.2 us | body4L+out= 651.4 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=3867.6 us | lm_head= 242.0 us | samp(t=0)=  9.1 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull=2351.6 us | 8xSWA=  74.0 us | 15xCombine= 170.2 us
+=== LFM3-1.7B + DSpark v4.2 Microsecond Breakdown (KV=Q8_32, PDL=1, SplitK3=1) ===
+
+--- pos = 128 ---
+  Full Round:   LinK6= 2439.1 us | LinK7= 2454.7 us | DeepTree16= 2655.4 us
+  DSpark:       inject=  30.8 us | body4L+out= 289.5 us (out= 15.6) | markov6=  45.3 us
+  Target:       body24L=1788.9 us | lm_head= 241.6 us | samp(t=0)=  7.6 us | samp(t=0.1,k=50)= 22.3 us
+  GQA subset:   7xFull=  30.9 us | 8xSWA=  43.1 us | 15xCombine=  74.7 us
+  Fine @128:    24xFFN_GU=698.0 | 24xFFN_DN(sk3)=366.8 | 24xAttn/ConvGEMM(sk3)=357.6
+  Ops  @128:    48xFusedNorm(0smem)= 90.1 | 24xSwiGLU= 47.3 | 13xConv+Q= 32.9 | 11xQKRope= 13.8
+
+--- pos = 8192 ---
+  Full Round:   LinK6= 2786.1 us | LinK7= 2803.2 us | DeepTree16= 3119.9 us
+  DSpark:       inject=  31.0 us | body4L+out= 352.4 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=2075.3 us | lm_head= 241.6 us | samp(t=0)=  8.6 us | samp(t=0.1,k=50)= 22.3 us
+  GQA subset:   7xFull= 230.1 us | 8xSWA=  73.9 us | 15xCombine= 149.7 us
+
+--- pos = 16384 ---
+  Full Round:   LinK6= 2975.3 us | LinK7= 2993.6 us | DeepTree16= 3414.0 us
+  DSpark:       inject=  31.1 us | body4L+out= 379.0 us (out= 15.5) | markov6=  45.2 us
+  Target:       body24L=2229.1 us | lm_head= 241.8 us | samp(t=0)=  6.9 us | samp(t=0.1,k=50)= 22.2 us
+  GQA subset:   7xFull= 400.9 us | 8xSWA=  73.9 us | 15xCombine= 168.0 us
+
+--- pos = 65500 ---
+  Full Round:   LinK6= 4045.2 us | LinK7= 4063.6 us | DeepTree16= 5196.8 us
+  DSpark:       inject=  31.1 us | body4L+out= 531.9 us (out= 14.7) | markov6=  45.2 us
+  Target:       body24L=3154.1 us | lm_head= 241.7 us | samp(t=0)= 16.3 us | samp(t=0.1,k=50)= 23.1 us
+  GQA subset:   7xFull=1514.5 us | 8xSWA=  73.9 us | 15xCombine= 170.5 us
+=== LFM3-1.7B + DSpark v4.2 Microsecond Breakdown (KV=FP8_32, PDL=1, SplitK3=1) ===
+
+--- pos = 128 ---
+  Full Round:   LinK6= 2437.1 us | LinK7= 2454.9 us | DeepTree16= 2658.9 us
+  DSpark:       inject=  31.0 us | body4L+out= 289.3 us (out= 14.6) | markov6=  45.2 us
+  Target:       body24L=1788.7 us | lm_head= 242.5 us | samp(t=0)= 12.0 us | samp(t=0.1,k=50)= 23.2 us
+  GQA subset:   7xFull=  28.9 us | 8xSWA=  43.8 us | 15xCombine=  74.7 us
+  Fine @128:    24xFFN_GU=699.1 | 24xFFN_DN(sk3)=367.1 | 24xAttn/ConvGEMM(sk3)=356.8
+  Ops  @128:    48xFusedNorm(0smem)= 90.2 | 24xSwiGLU= 47.3 | 13xConv+Q= 33.6 | 11xQKRope= 12.4
+
+--- pos = 8192 ---
+  Full Round:   LinK6= 2782.1 us | LinK7= 2796.3 us | DeepTree16= 3113.5 us
+  DSpark:       inject=  31.2 us | body4L+out= 352.8 us (out= 15.8) | markov6=  45.3 us
+  Target:       body24L=2071.5 us | lm_head= 241.6 us | samp(t=0)=  7.9 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull= 224.6 us | 8xSWA=  73.9 us | 15xCombine= 151.7 us
+
+--- pos = 16384 ---
+  Full Round:   LinK6= 2966.0 us | LinK7= 2983.8 us | DeepTree16= 3404.5 us
+  DSpark:       inject=  31.2 us | body4L+out= 378.1 us (out= 14.6) | markov6=  45.2 us
+  Target:       body24L=2229.8 us | lm_head= 241.7 us | samp(t=0)= 12.1 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull= 392.8 us | 8xSWA=  73.9 us | 15xCombine= 168.1 us
+
+--- pos = 65500 ---
+  Full Round:   LinK6= 4013.1 us | LinK7= 4032.5 us | DeepTree16= 5144.2 us
+  DSpark:       inject=  31.2 us | body4L+out= 527.9 us (out= 14.5) | markov6=  45.3 us
+  Target:       body24L=3122.2 us | lm_head= 242.5 us | samp(t=0)= 12.4 us | samp(t=0.1,k=50)= 23.1 us
+  GQA subset:   7xFull=1477.4 us | 8xSWA=  74.1 us | 15xCombine= 170.9 us
+=== LFM3-1.7B + DSpark v4.2 Microsecond Breakdown (KV=NVFP4, PDL=1, SplitK3=1) ===
+
+--- pos = 128 ---
+  Full Round:   LinK6= 2439.1 us | LinK7= 2455.7 us | DeepTree16= 2652.9 us
+  DSpark:       inject=  26.7 us | body4L+out= 289.4 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=1796.2 us | lm_head= 242.6 us | samp(t=0)=  8.4 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull=  30.5 us | 8xSWA=  43.1 us | 15xCombine=  75.5 us
+  Fine @128:    24xFFN_GU=698.5 | 24xFFN_DN(sk3)=367.5 | 24xAttn/ConvGEMM(sk3)=356.4
+  Ops  @128:    48xFusedNorm(0smem)= 89.8 | 24xSwiGLU= 47.3 | 13xConv+Q= 32.9 | 11xQKRope= 14.4
+
+--- pos = 8192 ---
+  Full Round:   LinK6= 2776.6 us | LinK7= 2794.0 us | DeepTree16= 3108.6 us
+  DSpark:       inject=  26.8 us | body4L+out= 349.7 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=2063.6 us | lm_head= 241.7 us | samp(t=0)=  8.6 us | samp(t=0.1,k=50)= 22.4 us
+  GQA subset:   7xFull= 186.6 us | 8xSWA=  73.9 us | 15xCombine= 149.7 us
+
+--- pos = 16384 ---
+  Full Round:   LinK6= 2946.5 us | LinK7= 2963.9 us | DeepTree16= 3392.3 us
+  DSpark:       inject=  26.8 us | body4L+out= 374.9 us (out= 14.5) | markov6=  45.2 us
+  Target:       body24L=2210.6 us | lm_head= 241.7 us | samp(t=0)=  7.6 us | samp(t=0.1,k=50)= 22.5 us
+  GQA subset:   7xFull= 375.6 us | 8xSWA=  73.9 us | 15xCombine= 168.1 us
+
+--- pos = 65500 ---
+  Full Round:   LinK6= 3935.0 us | LinK7= 3956.4 us | DeepTree16= 5083.9 us
+  DSpark:       inject=  26.8 us | body4L+out= 515.3 us (out= 14.7) | markov6=  45.4 us
+  Target:       body24L=3055.0 us | lm_head= 241.9 us | samp(t=0)=  7.9 us | samp(t=0.1,k=50)= 22.6 us
+  GQA subset:   7xFull=1357.4 us | 8xSWA=  74.0 us | 15xCombine= 170.7 us

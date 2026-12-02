@@ -1,0 +1,112 @@
+{
+  "hello": {
+    "ttft_ms_med": 37.41029999218881,
+    "wall_ms_med": 101.56550002284348,
+    "srv_tps_med": 905.5,
+    "client_tps_med": 1047.7738658468286,
+    "has_reasoning": true,
+    "sample_reply": "Hello! How can I help you today?"
+  },
+  "math": [
+    {
+      "name": "train",
+      "ok": true,
+      "ttft_ms": 20.374300074763596,
+      "wall_ms": 478.78300002776086,
+      "srv_tps": 1285.1,
+      "client_tps": 1317.6015203505756,
+      "comp_tokens": 604,
+      "draft_acc": 440,
+      "draft_n": 1141
+    },
+    {
+      "name": "modulo",
+      "ok": true,
+      "ttft_ms": 16.570899984799325,
+      "wall_ms": 487.5742000294849,
+      "srv_tps": 1338.9,
+      "client_tps": 1371.5402841948494,
+      "comp_tokens": 646,
+      "draft_acc": 486,
+      "draft_n": 1113
+    },
+    {
+      "name": "bottles",
+      "ok": true,
+      "ttft_ms": 25.37549997214228,
+      "wall_ms": 326.27810002304614,
+      "srv_tps": 1605.1,
+      "client_tps": 1651.6972598971304,
+      "comp_tokens": 497,
+      "draft_acc": 388,
+      "draft_n": 756
+    }
+  ],
+  "tool_loop": {
+    "turns": [
+      {
+        "turn": 1,
+        "calls": [
+          "read_file"
+        ],
+        "ttft_ms": 49.71629998181015,
+        "wall_ms": 113.49749995861202,
+        "srv_tps": 968.2,
+        "comp_tokens": 72,
+        "draft_acc": 48,
+        "draft_n": 161
+      },
+      {
+        "turn": 2,
+        "calls": [
+          "write_patch"
+        ],
+        "ttft_ms": 31.071200035512447,
+        "wall_ms": 179.2155000148341,
+        "srv_tps": 957.8,
+        "comp_tokens": 152,
+        "draft_acc": 99,
+        "draft_n": 364
+      },
+      {
+        "turn": 3,
+        "calls": [
+          "run_tests"
+        ],
+        "ttft_ms": 31.03840001858771,
+        "wall_ms": 59.71619999036193,
+        "srv_tps": 677.0,
+        "comp_tokens": 26,
+        "draft_acc": 12,
+        "draft_n": 91
+      },
+      {
+        "turn": 4,
+        "calls": [],
+        "ttft_ms": 16.699600033462048,
+        "wall_ms": 96.75340005196631,
+        "srv_tps": 641.9,
+        "comp_tokens": 58,
+        "draft_acc": 31,
+        "draft_n": 182
+      }
+    ],
+    "all_passed": true,
+    "total_wall_ms": 449.18260001577437,
+    "med_tps": 817.4
+  },
+  "json_extract": {
+    "ok": false,
+    "ttft_ms": 29.154500109143555,
+    "wall_ms": 1436.419800040312,
+    "srv_tps": 1084.0,
+    "comp_tokens": 1536
+  },
+  "coding": {
+    "ok": false,
+    "ttft_ms": 29.37120001297444,
+    "wall_ms": 2184.0994000667706,
+    "srv_tps": 945.9,
+    "comp_tokens": 2048
+  }
+}
